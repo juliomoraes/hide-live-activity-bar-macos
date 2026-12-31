@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Build artifacts
+.build/
+build/
+*.app
+*.dSYM
+*.o
+*.tmp
+.swiftpm/
+
+# Logs
+*.log
+
+# Editors
+.vscode/
+.idea/
+*.swp
