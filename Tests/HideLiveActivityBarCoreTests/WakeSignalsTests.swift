@@ -9,8 +9,10 @@ struct WakeSignalsTests {
     @Test("Detects active Live Activity lines")
     func detectsLiveActivity() {
         let signals = WakeSignals()
-        let line = "2026-12-31 00:00:00.000 MenuBarAgent[123:456] liveActivities: active"
-        #expect(signals.observe(line) == .liveActivityActive)
+        let line1 = "2026-12-31 00:00:00.000 MenuBarAgent[123:456] liveActivities: active"
+        let line2 = "2027-01-02 13:20:50.810 MenuBarAgent[662:1b99] ComponentSceneID(710B27B9): creating FBScene for Live Activity: 90DDCEB0"
+        #expect(signals.observe(line1) == .liveActivityActive)
+        #expect(signals.observe(line2) == .liveActivityActive)
     }
 
     @Test("Detects new AXVisualSupportAgent scene and deduplicates same UUID")

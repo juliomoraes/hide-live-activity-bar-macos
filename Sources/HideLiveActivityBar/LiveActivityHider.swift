@@ -39,12 +39,24 @@ enum LiveActivityHider {
         }
         let (active, hidden) = getClients()
         let hiddenSet = Set(hidden)
-        let toHide = Array(Set(active.filter { !hiddenSet.contains($0) })).sorted()
-        guard !toHide.isEmpty else { return false }
+
+        // Also migrate any previously-saved prefixed keys (e.g. "bundle:com.foo") to normalized IDs.
+        let migrated = hidden.compactMap { entry -> String? in
+            let norm = AllowlistCodec.normalizeIdentityKey(entry)
+            return norm != entry ? norm : nil
+        }
+        let candidates = Set(active).union(migrated)
+        let toHide = candidates.filter { !hiddenSet.contains($0) }.sorted()
+        let stalePrefixed = hidden.filter { AllowlistCodec.normalizeIdentityKey($0) != $0 }
+
+        guard !toHide.isEmpty || !stalePrefixed.isEmpty else { return false }
 
         var changed = 0
         for cid in toHide {
             if fn(cid as CFString, true) { changed += 1 }
+        }
+        for stale in stalePrefixed {
+            _ = fn(stale as CFString, false)
         }
         if changed > 0 {
             logMsg("Hidden Live Activity for \(changed) app(s): \(toHide.joined(separator: ", "))")

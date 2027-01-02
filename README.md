@@ -4,7 +4,7 @@
 [![Platform](https://img.shields.io/badge/macOS-27.3%2B%20(Apple%20Silicon)-blue.svg)](https://www.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/Swift-Native-orange.svg)](https://swift.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.1-informational.svg)](CHANGELOG.md)
 
 A lightweight, auditable, zero-dependency native Swift utility for **macOS 27.3+** that hides the persistent **System & App Protection Override** Live Activity pill and its fallback menu bar icon (`AXVisualSupportAgent`) — **without Full Disk Access**, **without disabling SIP**, and **without third-party binaries**.
 

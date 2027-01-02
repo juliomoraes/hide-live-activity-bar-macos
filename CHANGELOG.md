@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2027-01-02
+
+### Fixed
+- Normalize `bundle:` and `path:` prefixes from `DisplayInUseState` identity keys before calling `_AXAPIUsageSetLiveActivityHiddenForClient`, fixing newly opened apps (such as Claude for Desktop) continuing to show the Live Activity pill.
+- Automatically migrate and clean up any previously stored `bundle:`/`path:`-prefixed entries in `APIUsageLiveActivityHiddenClients`.
+- Detect `creating FBScene for Live Activity` log lines in `MenuBarAgent` so new Live Activities are caught immediately.
+
 ## [1.0.0] - 2026-12-31
 
 ### Added
