@@ -23,7 +23,7 @@ enum AppConfig {
     static let maxLogBytes: UInt64 = 100 * 1024
 
     static let logPredicate =
-        #"(process == "MenuBarAgent" AND category == "liveActivities" AND eventMessage CONTAINS "active") OR (process == "MenuBarAgent" AND category == "ProcessWorkspace" AND eventMessage CONTAINS "AXVisualSupportAgent" AND eventMessage CONTAINS "com.apple.appkit.status-items:" AND (eventMessage CONTAINS "Registered new scene" OR eventMessage CONTAINS "Unregistering scene"))"#
+        #"(process == "MenuBarAgent" AND category == "liveActivities" AND (eventMessage CONTAINS "active" OR eventMessage CONTAINS "creating FBScene for Live Activity")) OR (process == "MenuBarAgent" AND category == "ProcessWorkspace" AND eventMessage CONTAINS "AXVisualSupportAgent" AND eventMessage CONTAINS "com.apple.appkit.status-items:" AND (eventMessage CONTAINS "Registered new scene" OR eventMessage CONTAINS "Unregistering scene"))"#
 }
 
 private let logLock = NSLock()

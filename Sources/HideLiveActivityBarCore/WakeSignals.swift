@@ -27,7 +27,9 @@ public final class WakeSignals: @unchecked Sendable {
     }
 
     public func observe(_ line: String) -> Signal {
-        if line.contains(": active") { return .liveActivityActive }
+        if line.contains(": active") || line.contains("creating FBScene for Live Activity") {
+            return .liveActivityActive
+        }
         lock.lock()
         defer { lock.unlock() }
 

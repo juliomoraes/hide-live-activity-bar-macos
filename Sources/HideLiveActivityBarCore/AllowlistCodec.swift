@@ -52,6 +52,16 @@ public enum AllowlistCodec {
         try? PropertyListSerialization.data(fromPropertyList: entries, format: .binary, options: 0)
     }
 
+    public static func normalizeIdentityKey(_ key: String) -> String {
+        if key.hasPrefix("bundle:") {
+            return String(key.dropFirst("bundle:".count))
+        }
+        if key.hasPrefix("path:") {
+            return String(key.dropFirst("path:".count))
+        }
+        return key
+    }
+
     public static func extractActiveClientIDs(fromDisplayInUseState data: Data) -> [String] {
         guard let state = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any],
               let clients = state["clients"] as? [[String: Any]] else {
@@ -60,7 +70,10 @@ public enum AllowlistCodec {
         var result: [String] = []
         for entry in clients {
             if let ik = (entry["client"] as? [String: Any])?["identityKey"] as? String, !ik.isEmpty {
-                result.append(ik)
+                let normalized = normalizeIdentityKey(ik)
+                if !normalized.isEmpty {
+                    result.append(normalized)
+                }
             }
         }
         return result

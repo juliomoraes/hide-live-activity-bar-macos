@@ -59,18 +59,19 @@ struct AllowlistCodecTests {
         #expect(badData.flatMap { AllowlistCodec.decodeTrackedApplications($0) } == nil)
     }
 
-    @Test("Extracts identity keys from DisplayInUseState payload")
+    @Test("Extracts and normalizes identity keys from DisplayInUseState payload")
     func extractsDisplayInUseClients() throws {
         let payload: [String: Any] = [
             "clients": [
                 ["client": ["identityKey": "bundle:com.example.AppA"]],
-                ["client": ["identityKey": "bundle:com.example.AppB"]],
+                ["client": ["identityKey": "path:/usr/local/bin/tool"]],
+                ["client": ["identityKey": "com.example.Plain"]],
                 ["client": ["identityKey": ""]],
                 ["invalid": true]
             ]
         ]
         let data = try PropertyListSerialization.data(fromPropertyList: payload, format: .binary, options: 0)
         let ids = AllowlistCodec.extractActiveClientIDs(fromDisplayInUseState: data)
-        #expect(ids == ["bundle:com.example.AppA", "bundle:com.example.AppB"])
+        #expect(ids == ["com.example.AppA", "/usr/local/bin/tool", "com.example.Plain"])
     }
 }
